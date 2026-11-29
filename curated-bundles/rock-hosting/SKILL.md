@@ -3,7 +3,7 @@ name: rock-hosting
 description: "Use when planning a Rock RMS implementation, choosing between self-hosted and Azure deployments, or scoping infrastructure. Bundles every 'Getting Started' manual from the Rock documentation index."
 metadata:
   generator: rockumentation-skill-builder
-  generatedAt: 2026-11-22T09:12:47.141Z
+  generatedAt: 2026-11-29T09:13:38.101Z
   sources:
     - url: "https://community.rockrms.com/documentation/bookcontent/2/357"
       label: Planning for Rock
