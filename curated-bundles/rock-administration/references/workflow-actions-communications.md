@@ -24,7 +24,7 @@ Triggers an On-Demand Communication Flow
 
 Triggers an **On-Demand** Communication Flow for the list of people you provide.
 
-To use this action, you must have an **On-Demand Communication Flow** already configured. For setup instructions and details, see the [Communication Flows](https://community.rockrms.com/documentation/engagement/communications/communication-flows) article.
+To use this action, you must have an **On-Demand Communication Flow** already configured. For setup instructions and details, see the [Communication Flows](https://community.rockrms.com/documentation/engagement/communications/send-a-communication/communication-flows) article.
 
 ![](https://community.rockrms.com/GetImage.ashx?Guid=09b96d4e-55c3-46e2-95fc-ebb71d09453f)
 
