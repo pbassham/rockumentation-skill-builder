@@ -11,7 +11,7 @@ This command is used to update the profile photo of either the `CurrentPerson`, 
 
 Important
 
-Mobile20.0  
+Mobile19.6  
 Use this command for any person photo upload. It is what notifies the rest of the app, so every `Avatar` showing that person refreshes on its own. Uploading through a different path saves the photo but leaves those avatars showing the old picture, with no error to indicate why. This command works on Person records only.  
 
 Warning

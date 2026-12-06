@@ -185,7 +185,7 @@ The framework, minimum iOS and Android versions, and Xcode version behind each R
 
 | Shell | Framework | iOS | Xcode | Android |
 | --- | --- | --- | --- | --- |
-| 19.4, 19.5 | .NET MAUI 10.0.71 | 15.0 | 26.6 | 7.0 (API 24) |
+| 19.4, 19.5, 19.6 | .NET MAUI 10.0.71 | 15.0 | 26.6 | 7.0 (API 24) |
 | 19.1, 19.2, 19.3 | .NET MAUI 9.0.120 | 14.0 | 26.5 | 7.0 (API 24) |
 | 7.0 | .NET MAUI 9.0.10 | 14.0 | 16.4 | 7.0 (API 24) |
 | 6.0 | .NET MAUI 8.0.70 | 11.0 | 15.1 | 6.0 (API 23) |

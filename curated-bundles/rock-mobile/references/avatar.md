@@ -39,7 +39,7 @@ Starting with Rock v20.1, `GetAvatar.ashx` only shows a person's photo on a URL 
 
 ## Automatic Updates
 
-Mobile20.0
+Mobile19.6
 
 An Avatar refreshes itself when a person's photo is updated through the [UpdatePersonProfilePhoto](https://community.rockrms.com/developer/mobile-docs/commands/updatepersonprofilephoto) command, with no extra markup. Which form you use determines whether that happens:
 
@@ -68,7 +68,7 @@ For anyone other than the current person, pass both `Source` and `PersonGuid`. `
    PersonGuid="{{ member.Person.Guid }}" />
 ```
 
-For the current person, `PersonGuid` on its own is enough. The app already has their photo URL from the server, so the avatar shows and refreshes their photo without a `Source`.
+For the current person, `PersonGuid` on its own is enough. The app already has their photo URL from the server, so the avatar shows and refreshes their photo without a `Source`. On Rock v20.1 and later this needs Mobile 19.6 or later; older shells show the current person's initials instead.
 
 ```
 <Rock:Avatar PersonGuid="{{ CurrentPerson.Guid }}" />

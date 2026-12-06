@@ -73,7 +73,7 @@ Lava will not work inside the Flyout XAML; if you add some the app will crash up
 
 ## Homepage Routing Logic
 
-This is the logic to use to determine which page someone lands on when opening the application. Make sure to output a valid mobile page Guid as the destination.
+This is the logic to use to determine which page someone lands on when opening the application. Make sure to output a valid mobile page Guid as the destination. It runs each time the app launches, not when someone returns to an app that is still open in the background. It also runs when a deep link launches the app, before the linked page opens.
 
 Client-side Lava is enabled including access to [Shell Lava Variables](https://community.rockrms.com/developer/mobile-docs/essentials/lava).
 

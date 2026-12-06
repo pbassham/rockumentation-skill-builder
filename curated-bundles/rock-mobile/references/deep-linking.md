@@ -22,6 +22,8 @@ When the link is clicked, the product is opened directly in the app, not the bro
 
 The great news is that you can now achieve the same thing using Rock, and it isn't super complex.
 
+A deep link doesn't skip the normal app launch. If the app isn't already running, it starts up as usual, your [Homepage Routing Logic](https://community.rockrms.com/developer/mobile-docs/building-your-first-app/app-configuration) picks the starting page, and then the linked page opens on top of it. If the app is already open, even in the background, the routing logic doesn't run again and the linked page opens over whatever is showing. Either way, going back from the linked page returns to the page underneath it.
+
 ## Getting Started 
 
 First things first, we need to enable the deep linking HTTP module. This module catches all related deep-linking requests and handles them accordingly and efficiently.
@@ -53,10 +55,6 @@ Once this is saved, let's go ahead and test to make sure our server is processin
 ![](https://community.rockrms.com/GetImage.ashx?Id=67223)
 
 ## Creating Deep Links
-
-Warning
-
-Use of a deep link will bypass all Homepage Routing Logic. Be sure to apply any necessary routing logic on pages that could be navigated to via a deep link.
 
 Now that we've configured deep links, it's time to actually add some. In our mobile application detail, we should now see a new Deep Links tab. Sweet!
 
@@ -145,3 +143,9 @@ Add a [Smart App Banner](https://developer.apple.com/library/archive/documentati
 ### The app opens but lands on the homepage
 
 This is a Rock configuration issue rather than a platform one. The app matches the incoming path against the deep link routes in the mobile bundle. When no route matches, it navigates to the homepage and shows "Unable to find the page specified." Check the Route value on the Deep Links tab against the actual URL path, including the Deep Link Path Prefix.
+
+### Homepage Routing Logic
+
+If a deep link opens the app but leaves someone on the page your Homepage Routing Logic chose, look at what that page does when it loads. The linked page opens on top of the routed page, so anything the routed page does after it appears can cover it. A routed page that redirects, replaces itself with the homepage, or opens a cover sheet on load will hide the linked page.
+
+To confirm routing logic is the cause, clear it temporarily, fully close the app, and tap the link again. If the link now works, move the redirect or other on-load behavior off the routed page, or have the routing logic return no page when it isn't needed. Always test with the app fully closed, since routing logic only runs when the app launches.
