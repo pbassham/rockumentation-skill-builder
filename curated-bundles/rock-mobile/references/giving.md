@@ -411,7 +411,7 @@ Unlike the web, groups must have a schedule configured in order to use this bloc
 | header | ContentView | Header content wrapper |
 | divider | [Divider](https://community.rockrms.com/developer/mobile-docs/essentials/controls/content-controls/divider) | Applies to all dividers |
 | notes | [Text Editor](https://community.rockrms.com/developer/mobile-docs/essentials/controls/form-fields/text-editor) | The conditional notes editor |
-| save-button | [Button](https://community.rockrms.com/developer/mobile-docs/styling/legacy/styling-components/button) | The conditional save button |
+| save-button | [Button](https://community.rockrms.com/developer/mobile-docs/styling/style-guide/buttons) | The conditional save button |
 
 ![](https://community.rockrms.com/GetImage.ashx?Id=71504)
 

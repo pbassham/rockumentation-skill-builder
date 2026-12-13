@@ -9,6 +9,10 @@ Displays the list of connection types.
 
 Mobile3.0  Core13.3
 
+Warning
+
+This legacy block will be removed in Rock Core 22. Replace it with the new [Connection Type List](https://community.rockrms.com/developer/mobile-docs/essentials/blocks/connection/connection-type-list) block.
+
 This block is used to display a list of the connection types. If you are unfamiliar with Connections in Rock, please refer to the [connections manual](https://community.rockrms.com/Rock/BookContent/39#connections).
 
 Note

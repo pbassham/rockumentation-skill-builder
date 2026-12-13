@@ -5,7 +5,7 @@ sourceLabel: Mobile Docs
 ---
 > **Path:** 
 
-A Helix interaction is shaped by **what** it calls, **where** the answer goes, and **how** it gets placed. This page covers what a request calls and where the answer goes. How the response is placed once it arrives, and how that change animates, is covered in [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/swaps-and-animations).
+A Helix interaction is shaped by **what** it calls, **where** the answer goes, and **how** it gets placed. This page covers what a request calls and where the answer goes. How the response is placed once it arrives, and how that change animates, is covered in [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/swaps-and-animations).
 
 ## Verbs
 
@@ -39,7 +39,7 @@ Set one on any element and it becomes interactive.
 | `HelixForm` | **Nothing.** Tapping a form's background never submits it. |
 | Anything else: `Label`, `Border`, `Grid`, `Image`, a layout | A tap gesture |
 
-Use [`Hx.Trigger`](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/triggers) when you want something other than the natural interaction.
+Use [`Hx.Trigger`](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/triggers) when you want something other than the natural interaction.
 
 Note
 
@@ -51,11 +51,11 @@ Attribute order in your markup does not matter. The wiring is recalculated whene
 
 **A route must start with `^/` or `/`.** A bare `^endpoint` with no slash, or a relative `api/...`, is rejected before anything leaves the device.
 
-**Query strings stay in the URL for every verb,** including POST. Only included form values move to the body. See [Forms and Values](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/forms-and-values).
+**Query strings stay in the URL for every verb,** including POST. Only included form values move to the body. See [Forms and Values](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/forms-and-values).
 
 Note
 
-A verb is not limited to `^` Lava Application routes. Any absolute server path is sent as-is, carrying the signed-in person's credentials, so a fragment containing `<ContentView Hx.Post="/api/v2/..." Hx.Trigger="load" />` fires an authenticated request as that person the moment the screen renders. Read [Security](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/security) before you widen who can edit Applications.
+A verb is not limited to `^` Lava Application routes. Any absolute server path is sent as-is, carrying the signed-in person's credentials, so a fragment containing `<ContentView Hx.Post="/api/v2/..." Hx.Trigger="load" />` fires an authenticated request as that person the moment the screen renders. Read [Security](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/security) before you widen who can edit Applications.
 
 ## Hx.Target
 
@@ -80,7 +80,7 @@ A verb is not limited to `^` Lava Application routes. Any absolute server path i
 
 **An unresolvable target is an error, not a no-op.** You get an error notification and no request.
 
-**A cover sheet is a separate scope.** A fragment in a sheet cannot target the presenting page, and the page cannot target into the sheet. See [Cover Sheets](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/cover-sheets).
+**A cover sheet is a separate scope.** A fragment in a sheet cannot target the presenting page, and the page cannot target into the sheet. See [Cover Sheets](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/cover-sheets).
 
 ### Default target
 
@@ -131,7 +131,7 @@ Inherited from an ancestor, they are not:
 
 The `TextBox` fires the request, but it declares no `Hx.Target` of its own, so it inherits the wrapper's. `this` resolves to the **`VerticalStackLayout`**, and the response replaces that whole wrapper: container, label, input, and all.
 
-That is exactly what inline validation needs. Your endpoint returns a fresh wrapper holding the field plus an error message beside it. If `this` meant "the element that fired," the swap would replace only the `TextBox` and there would be nowhere to put the message. The wrapper is a plain layout rather than the `FieldContainer` itself because a `FieldContainer` only accepts Rock fields, so it cannot hold the message. See [Forms and Values](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/forms-and-values).
+That is exactly what inline validation needs. Your endpoint returns a fresh wrapper holding the field plus an error message beside it. If `this` meant "the element that fired," the swap would replace only the `TextBox` and there would be nowhere to put the message. The wrapper is a plain layout rather than the `FieldContainer` itself because a `FieldContainer` only accepts Rock fields, so it cannot hold the message. See [Forms and Values](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/forms-and-values).
 
 ## Hx.Id
 

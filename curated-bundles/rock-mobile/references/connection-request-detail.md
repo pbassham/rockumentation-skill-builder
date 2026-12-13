@@ -100,9 +100,9 @@ Displays every connection request assigned to the current person, across all opp
 
 ---
 
-## Legacy {#connection-legacy}
+## Legacy {#legacy}
 
-This section refers to the legacy "Connection" mobile block group. These blocks are still available in Rock with a "(Legacy)" suffix, but have been replaced by the new Connection blocks.
+This section covers the legacy Connection blocks. They're still available in Rock with a "(Legacy)" suffix, have been replaced by the new Connection blocks, and will be removed in Rock Core 22.
 
 ---
 
@@ -111,6 +111,10 @@ This section refers to the legacy "Connection" mobile block group. These blocks 
 Allows a Person to create a new Connection.
 
 Mobile5.0  Core16.1
+
+Warning
+
+This legacy block will be removed in Rock Core 22. Replace it with the new [Add Connection Request](https://community.rockrms.com/developer/mobile-docs/essentials/blocks/connection/add-connection-request) block.
 
 ## Block Configuration
 

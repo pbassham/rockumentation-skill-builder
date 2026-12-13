@@ -37,13 +37,13 @@ When a request fires, the app walks up from the initiating element looking for t
 
 The "never" list is not arbitrary. A verb, a trigger, and an id are all specific to one element by definition; inheriting them would mean every child of a button became a button.
 
-`Hx.Include` is the one deliberate exception to HTMX parity. It carries element content (a list of parameters) rather than a selector, and automatic value inclusion already covers the "gather values from up the tree" case, so it stays per-element. See [Forms and Values](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/forms-and-values).
+`Hx.Include` is the one deliberate exception to HTMX parity. It carries element content (a list of parameters) rather than a selector, and automatic value inclusion already covers the "gather values from up the tree" case, so it stays per-element. See [Forms and Values](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/forms-and-values).
 
 ## Whole-value inheritance
 
 The walk finds the nearest ancestor that sets the property and takes **its whole value**. For most attributes that distinction never comes up, because the value is a single thing: one id, one message, one route.
 
-It matters for `Hx.Swap`, which packs a strategy and its animation modifiers into one string. A child that wants different motion cannot override just the `animate:` part; it has to restate the strategy too, because its own declaration replaces the ancestor's entirely. See [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/swaps-and-animations).
+It matters for `Hx.Swap`, which packs a strategy and its animation modifiers into one string. A child that wants different motion cannot override just the `animate:` part; it has to restate the strategy too, because its own declaration replaces the ancestor's entirely. See [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/swaps-and-animations).
 
 ## Across fragments
 

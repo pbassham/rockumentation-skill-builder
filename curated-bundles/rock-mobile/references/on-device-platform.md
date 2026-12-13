@@ -184,6 +184,30 @@ The purpose of this converter is to allow you to take a value in seconds and hav
 
 ---
 
-## Features {#features}
+## Dates and Times {#dates-and-times}
 
-## Overview
+Mobile2.0
+
+**Lava run in the app sees dates in the device's time zone.** On the web, Rock works in one time zone: the organization's. When Lava runs in the app, the dates it gets have passed through an API client that converts them to the device's time zone. If your organization is on Eastern time and a phone is on Pacific, an event at 7:00 PM shows as 4:00 PM.
+
+## Organization Time
+
+Device time suits things people join from anywhere, like a livestream's start time. For something that happens on your campus, use the `ToOrganizationTime` filter to show the time in your organization's time zone.
+
+```
+{{ item.StartDateTime | ToOrganizationTime | Date:'dddd h:mm tt' }}
+```
+
+Note
+
+When you show organization time, consider adding the zone name after it ("7:00 PM Eastern"). It helps most when your church sits near a time zone boundary.
+
+## Server-Side Lava
+
+Important
+
+This applies only to Lava run in the app. Lava run on the server already uses your organization's time zone.
+
+## Related
+
+- [Lava](https://community.rockrms.com/developer/mobile-docs/essentials/lava)

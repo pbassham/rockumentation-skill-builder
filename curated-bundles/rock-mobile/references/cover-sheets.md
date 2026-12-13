@@ -24,7 +24,7 @@ This is the part to plan around. The sheet is not part of the page it covers, wh
 - **The opener's application carries over**, so short `^/endpoint-slug` routes keep working inside the sheet.
 - **A request with no `Hx.Target` swaps into the element that made it**, as it does on a page. To refill the whole sheet, give the fragment's root an `Hx.Id` and target that. Errors render inside the sheet either way.
 
-To update the presenting page from inside a sheet, use `HX-Refresh` or an `X-Helix-Command` header. See [Endpoint Responses](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/endpoint-responses).
+To update the presenting page from inside a sheet, use `HX-Refresh` or an `X-Helix-Command` header. See [Endpoint Responses](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/endpoint-responses).
 
 ## Sheet options
 

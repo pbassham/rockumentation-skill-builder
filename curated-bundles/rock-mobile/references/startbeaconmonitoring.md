@@ -54,7 +54,7 @@ Monitoring needs location access set to Always (iOS) or Allow all the time (Andr
 </Button>
 ```
 
-See [Proximity Attendance](https://community.rockrms.com/developer/mobile-docs/essentials/advanced-topics/proximity-attendance) for setup, device requirements and troubleshooting.
+See [Proximity Attendance](https://community.rockrms.com/developer/mobile-docs/essentials/proximity-attendance) for setup, device requirements and troubleshooting.
 
 ## Related
 

@@ -61,7 +61,7 @@ Be aware that certain special characters will not compile when it's time to publ
 
 **Better**: Gr33nToolb0x, ctr2p7
 
-Keep a copy of this key somewhere safe outside Rock. If it's ever lost, see [API Key](https://community.rockrms.com/developer/mobile-docs/essentials/advanced-topics/api-key) for how to restore it.
+Keep a copy of this key somewhere safe outside Rock. If it's ever lost, see [API Key](https://community.rockrms.com/developer/mobile-docs/essentials/api-key) for how to restore it.
 
 ## Flyout XAML
 
@@ -205,7 +205,7 @@ Below are a few of the basic terms that will help you come up to speed as you st
 | Deploy | A button in Rock you can click to send out changes for all app users including configuration, pages, blocks, and content. Deploying doesn't need a store update. A new Shell version goes through Publishing instead. |
 | Device Type | The type of device the application is running on. The only two options are Phone and Tablet. An iPad reports as Tablet. |
 | Firebase App Distribution | Google's service for installing Android builds that aren't in the Google Play Store. Pre-release builds of the Rock Core app for Android are distributed here. ([see more](https://community.rockrms.com/developer/mobile-docs/app-factory/pre-release-testing)) |
-| Helix (Lava Applications) | Lets a page update parts of itself from Lava endpoints on your Rock server without reloading, so you can build interactive screens entirely in Lava. Rock calls this feature Lava Applications. ([see more](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications)) |
+| Helix (Lava Applications) | Lets a page update parts of itself from Lava endpoints on your Rock server without reloading, so you can build interactive screens entirely in Lava. Rock calls this feature Lava Applications. ([see more](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications)) |
 | Lava | Rock's templating language. Blocks use it to merge data from Rock into the XAML they display. ([see more](https://community.rockrms.com/developer/mobile-docs/essentials/lava)) |
 | Layout | Divides a page into zones. Every page uses one layout, and a layout can have separate phone and tablet versions. |
 | Mobile Style Framework | The application setting that picks the styling system: Default (.NET MAUI), Blended, or Legacy. Default is the recommended option and the only one that fully supports light and dark mode. Its utility classes were originally named Downhill CSS, a name you'll still see on the Legacy pages. ([see more](https://community.rockrms.com/developer/mobile-docs/styling/style-guide)) |

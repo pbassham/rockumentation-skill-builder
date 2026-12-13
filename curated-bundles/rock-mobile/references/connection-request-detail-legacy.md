@@ -7,6 +7,10 @@ sourceLabel: Mobile Docs
 
 Mobile3.0  Core13.3
 
+Warning
+
+This legacy block will be removed in Rock Core 22. Replace it with the new [Connection Request Detail](https://community.rockrms.com/developer/mobile-docs/essentials/blocks/connection/connection-request-detail) block.
+
 This block is used to display details for a particular connection request. If you are unfamiliar with Connections in Rock, please refer to the [connections manual](https://community.rockrms.com/Rock/BookContent/39#connections).
 
 Note
@@ -21,7 +25,7 @@ Note
 | connection-request-detail-frame | Frame | Main content wrapper |
 | connection-request-detail-content | StackLayout | Content within frame wrapper |
 | status-pill-layout | FlexLayout | Pill content wrapper |
-| contact-button-\[xxx\] | [Button](https://community.rockrms.com/developer/mobile-docs/styling/legacy/styling-components/button) | \[Name of action\] (Ex: Mobile) |
+| contact-button-\[xxx\] | [Button](https://community.rockrms.com/developer/mobile-docs/styling/style-guide/buttons) | \[Name of action\] (Ex: Mobile) |
 | request-activities-frame | Frame | Wrapper around activities section |
 | request-activities | StackLayout | Wrapper of activity content |
 | add-activity-sheet | StackLayout | Wrapper of content in CoverSheet |

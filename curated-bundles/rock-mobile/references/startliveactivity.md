@@ -107,7 +107,7 @@ The app must be built with Proximity Attendance enabled (the `EnableProximityAtt
     Command="{Binding StopBeaconMonitoring}" />
 ```
 
-See [Proximity Attendance](https://community.rockrms.com/developer/mobile-docs/essentials/advanced-topics/proximity-attendance) for setup, device requirements and troubleshooting.
+See [Proximity Attendance](https://community.rockrms.com/developer/mobile-docs/essentials/proximity-attendance) for setup, device requirements and troubleshooting.
 
 ## Related
 

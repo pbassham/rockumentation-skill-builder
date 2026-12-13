@@ -5,93 +5,58 @@ sourceLabel: Mobile Docs
 ---
 > **Path:** 
 
-As you get comfortable with XAML you'll start to see the power of what you can achieve. With this power comes the responsibility to understand the performance implications of your actions. Each view (Grids, StackLayouts, Labels, etc.) adds overhead to the page as it is rendered. You'll want to make sure you limit how many views you add.
+Every view on a page (each Grid, Label and Border) costs time to build, measure and draw, and that cost adds up quickly in a list. Most slow pages come down to a few things: too many views, lists that draw every row, images far larger than they display, and blocks that call the server when they don't need to.
 
-## Layouts
+## Fewer Views
 
-The most important aspect of layout-level optimization is knowing when you should be using which layout. As a XAML developer, you should be aware of how each of these layouts work and what the drawbacks are of using each of them.
+Keep the tree flat. A `Grid` with rows and columns is cheaper than layouts nested inside layouts, and a layout around a single control usually adds nothing. For which layout to use, see [XAML Best Practices](https://community.rockrms.com/developer/mobile-docs/essentials/xaml-best-practices).
 
-![](https://community.rockrms.com/GetImage.ashx?Id=67211)
+## Layout Options
 
-- **Don't** set the VerticalOptions and HorizontalOptions properties of a layout unless required. The default values of LayoutOptions.Fill and LayoutOptions.FillAndExpand allow for the best layout optimization. Changing these properties has a cost and consumes memory, even when setting them to the default values.
-- **Avoid** deeply nested layout hierarchies. Use AbsoluteLayout or Grid to help reduce nesting.
-- **Prefer** animating views with the TranslationX and TranslationY properties as this avoids the need for layout.
-- **Bypass** transparency — if you can achieve the same (or close enough) effect with full opacity, do so.
+Leave `HorizontalOptions` and `VerticalOptions` at their defaults unless you need something else. Each change adds measuring work. The `AndExpand` options (`FillAndExpand`, `CenterAndExpand`) are obsolete in .NET MAUI, and `VerticalStackLayout` and `HorizontalStackLayout` ignore them. To make one area take the remaining space, use a `Grid` row or column sized `*`.
 
-### StackLayout
+Prefer `*` sizing over `Auto` in a `Grid`. An `Auto` row has to measure its content before anything else can be placed.
 
-[Link](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/layouts/stacklayout)
+## Lists
 
-- **Don't** use a StackLayout to host a single child. Instead, use the ContentView layout.
-- **Don't** use multiple StackLayouts when a Grid suffices.
-- **Don't** use multiple StackLayouts to simulate a Grid.
-- **Don't** use a StackLayout inside a ScrollView to simulate a ListView.
-- **Don't** set more than one child to LayoutOptions.Expands. This property ensures that the specified child will occupy the largest space that the StackLayout can give to it, and it is wasteful to perform these calculations more than once.
+| List | Use |
+| --- | --- |
+| Long, or length unknown | `CollectionView`. It only builds the rows on screen and reuses them as you scroll. |
+| Short, about 20 items or fewer | `BindableLayout` on a stack layout. It builds every row up front, which is fine at this size. |
 
-### AbsoluteLayout
+Never put a `CollectionView` inside a `ScrollView` that scrolls the same direction. The outer scroll gives it unlimited height, so it builds every row and loses the benefit. Use the `CollectionView`'s own `Header` and `Footer` for content above and below the list.
 
-[Link](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/layouts/stacklayout)
+`ListView` and `TableView` are obsolete in .NET 10. Use `CollectionView` instead.
 
-- **Avoid** using the AbsoluteLayout.AutoSize property whenever possible.
+For Helix lists that load more as you scroll, see [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/data-lists-and-paging).
 
-### RelativeLayout
+## Images
 
-[Link](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/layouts/relativelayout)
+Request images at about the size you show them. A full-resolution photo in a 64 pixel avatar wastes download time and memory. Rock's image handler resizes on the server:
 
-- Avoid using a RelativeLayout whenever possible. It will result in the CPU having to perform significantly more work.
+```
+<Rock:Image Source="{{ 'Global' | Attribute:'PublicApplicationRoot' }}GetImage.ashx?Guid={{ photoGuid }}&amp;width=400" />
+```
 
-### Grid
+Ask for about twice the displayed size so the image stays sharp on high-density screens.
 
-[Link](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/layouts/grid)
+## Text
 
-- **Don't** use a Grid when a StackLayout suffices.
-- **Prefer** star-sized columns/rows rather than auto-sized.
-- **Do** use a Grid to achieve layering.
+Use one `Label` with `Spans` instead of several Labels side by side. It's one view instead of many, and the text wraps as a single paragraph.
 
-You should use a Grid control instead of nested StackLayouts when you need to create a more complex layout with multiple rows and columns. The Grid control provides a more efficient way to define layouts that have a complex grid structure, with items aligned in both rows and columns.
+## Animation
 
-Using nested StackLayouts can be a viable option for simple layouts with only a few items, but it can become cumbersome and inefficient when the layout gets more complex. For example, if you need to align items in both rows and columns or span items across multiple rows or columns, it can be difficult to achieve this with nested StackLayouts.
+Animate `TranslationX`, `TranslationY`, `Scale`, `Rotation` and `Opacity`. They move the view without measuring the page again. Animating `Margin`, `WidthRequest` or `HeightRequest` re-runs layout on every frame.
 
-As for the performance impact, using a Grid control is generally more efficient than using nested StackLayouts for complex layouts. This is because the Grid control uses a more optimized layout algorithm that is specifically designed for aligning items in both rows and columns. In contrast, using nested StackLayouts can result in more complex layout calculations, which can be slower and more resource-intensive. However, for simple layouts with only a few items, the performance impact of using nested StackLayouts versus a Grid control is likely to be negligible.
+## Caching
 
-## Display Collections
+The fastest server call is the one that never happens.
 
-### ListView
+- **Dynamic Content.** On a Content block whose XAML never changes, turn Dynamic Content off. The content then ships with the app and shows with no server call.
+- **Cache Duration.** For content that changes now and then, set the block's Cache Duration so the app reuses its copy instead of asking the server on every visit.
 
-[https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/listview/](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/listview/)
+For where each of these happens, see [Render Pipeline](https://community.rockrms.com/developer/mobile-docs/essentials/render-pipeline).
 
-- **Avoid** including a ListView inside a ScrollView as it's a very bad practice. Use the ListView's Header and Footer properties instead.
-- **Don't** use TableView where you can use a ListView. TableViews are usually recommended for a setting like UI.
-- **Do** use DataTemplate selectors to facilitate heterogeneous views within a single ListView. Don’t override OnBindingContextChanged to update and achieve the same effect.
-- **Avoid** passing IEnumerable as a data source to ListViews. Instead, try to use IList, because IEnumerable collections don't support random access.
-- **Use** groups within a single ListView. Nesting ListViews is explicitly unsupported and will break your application.
-- **Do** use HasUnevenRows where your ListView has rows of differing sizes.
-- **Avoid** specific LayoutOptions other than Fill (Fill is the cheapest to compute).
+## More Reading
 
-Controls ^^^
-
-### Images
-
-[https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/images?tabs=windows](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/images?tabs=windows)
-
-- Images on Android do not downsample. Always remember this as it’s one of the reasons your app runs out of memory.
-- Set Image.IsOpaque to true if possible.
-- Load images from Content instead of Resources.
-
-### Labels
-
-[https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/text/label](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/text/label)
-
-- **Don't** use multiple Labels when one will do (using spans with FormattedText if necessary).
-- **Do** disable Label wrapping if possible (LineBreakMode="NoWrap").
-- **Don't** set the Label.VerticalTextAlignment property unless required.
-- **Don't** update any Label instances more frequently than required, as the change of size of the label can result in the entire screen layout being re-calculated.
-- **Prefer** the VerticalTextAlignment and HorizontalTextAlignment properties of Label over VerticalOptions and HorizontalOptions.
-- **Avoid** sporadic updates to Labels. If the updates are to multiple Labels, update as a batch if possible.
-
-### Additional Resources
-
-1. Improve Xamarin.Forms Performance
-2. Layout Compression
-3. Jason Smith's Xamarin Forms Performance Tips
-4. Techniques for Improving Performance in a Xamarin.Forms Application
+Microsoft's [Improve app performance](https://learn.microsoft.com/dotnet/maui/deployment/performance) covers the .NET MAUI side in more depth.

@@ -3,7 +3,7 @@ name: rock-mobile
 description: "Use when building a Rock Mobile app — iOS, Android, Apple TV, or Roku. Covers the Mobile Docs (shell setup, blocks, styling, deep links, push, app store submission), Apple TV docs, and Roku docs. This is the bundle to load whenever the question is about a native Rock-powered mobile or TV app."
 metadata:
   generator: rockumentation-skill-builder
-  generatedAt: 2026-12-06T09:11:11.677Z
+  generatedAt: 2026-12-13T09:12:50.417Z
   sources:
     - url: "https://community.rockrms.com/developer/mobile-docs"
       label: Mobile Docs
@@ -23,14 +23,9 @@ This skill bundles 119 references from 3 sources. Load topics on demand via the 
 > Building Rock Mobile apps (iOS/Android via Xamarin/.NET MAUI).
 
 - [App Configuration](references/app-configuration.md) — Use when configuring Rock mobile app settings like application name, type, orientation, pages, and API key
-- [Advanced Topics](references/advanced-topics.md) — Use when building DataViews with dynamic JSON content sources or creating reusable DataTemplates as static resources in Rock Mobile layouts
-- [Dynamic Content](references/dynamic-content.md) — Use when building interactive content blocks that respond to user actions like button taps or form submissions using Callbacks
-- [Deep Linking](references/deep-linking.md) — Use when configuring deep links to route external URLs directly into a Rock mobile application on iOS or Android
-- [Proximity Attendance](references/proximity-attendance.md) — Use when configuring automatic check-in/check-out via Bluetooth beacons or implementing proximity-based attendance tracking in mobile apps
-- [Render Pipeline](references/render-pipeline.md) — Use when understanding how Rock Mobile renders screens from server-defined pages through multiple processing stages including Lava templating and XAML parsing
-- [API Key](references/api-key.md) — Use when troubleshooting mobile app API key issues, protecting keys from loss, or restoring broken app-to-Rock connections
 - [.NET MAUI](references/net-maui.md) — Use when building Rock Mobile user interfaces with .NET MAUI XAML, including Rock controls, commands, styling and understanding the mobile app architecture
 - [Animations](references/animations.md) — Use when building UI animations in Rock Mobile to respond to user actions or view loading events
+- [API Key](references/api-key.md) — Use when troubleshooting mobile app API key issues, protecting keys from loss, or restoring broken app-to-Rock connections
 - [App Switcher](references/app-switcher.md) — Use when configuring Rock Core app to test mobile applications during development, sandbox testing, or connecting to different servers
 - [Content](references/content.md) — Use when building Rock Mobile app layouts that display dynamic or static content using Lava and XAML markup
 - [Content Collection View](references/content-collection-view.md) — Use when helping users search, filter, and sort content across multiple content collection sources in Rock Mobile
@@ -85,7 +80,6 @@ This skill bundles 119 references from 3 sources. Load topics on demand via the 
 - [Image](references/image.md) — Use when building mobile UI components that display images with customization options like aspect ratios, placeholders, blur effects, and tap handlers
 - [Items Collection](references/items-collection.md) — Use when displaying a performant list of items in a mobile app with JSON data and a consistent item template
 - [Media Player](references/media-player.md) — Use when implementing audio or video playback, configuring media players, handling streaming formats, or integrating Rock's Media Accounts with playback analytics
-- [Legacy](references/media-player-legacy.md) — Use when implementing embedded video/audio playback in Rock Mobile apps using the legacy Media Player control for versions before 6.0
 - [Responsive Layout](references/responsive-layout.md) — Use when building responsive mobile layouts that adapt to different device sizes and orientations using column-based grid systems
 - [Segment Picker](references/segment-picker.md) — Use when building mobile UI components that need horizontal segmented selection controls with multiple options displayed as a single row of selectable segments
 - [Styled View](references/styled-view.md) — Use when you need to apply advanced styling to views including gradients, custom borders, corner radius, shadows, and Material Design elevation
@@ -97,22 +91,14 @@ This skill bundles 119 references from 3 sources. Load topics on demand via the 
 - [Date Picker](references/date-picker.md) — Use when building mobile forms that require date selection inputs, email validation fields, or read-only label displays in Rock mobile applications
 - [Text Box](references/text-box.md) — Use when implementing single-line or multi-line text input fields in Rock mobile forms with validation and styling requirements
 - [On Device Platform](references/on-device-platform.md) — Use when customizing Rock Mobile UI elements to display different content or styles based on the device's operating system platform or device type
+- [Deep Linking](references/deep-linking.md) — Use when configuring deep links to route external URLs directly into a Rock mobile application on iOS or Android
+- [Dynamic Content](references/dynamic-content.md) — Use when building interactive content blocks that respond to user actions like button taps or form submissions using Callbacks
 - [Outreach Toolbox](references/outreach-toolbox.md) — Use when users ask about setting up personal contact lists, prayer reminders, relationship tracking, or the Outreach Toolbox mobile features for spiritual engagement
 - [Lava](references/lava.md) — Use when building Rock Mobile experiences with Lava templating, filters, whitespace optimization, or accessing shell variables like PageParameter and CurrentPerson
-- [Helix (Lava Applications)](references/helix-lava-applications.md) — Use when building dynamic mobile screens with XAML templates using Helix and Lava Applications in Rock
-- [Writing Fragments](references/writing-fragments.md) — Use when building XAML fragments for Rock Mobile endpoints, understanding fragment syntax rules, namespace requirements, and how Lava template rendering works on the server
-- [Requests and Targeting](references/requests-and-targeting.md) — Use when understanding how to define HTTP requests in Rock Mobile Helix interactions, including verbs, targets, routes, and request syntax
-- [Swaps and Animations](references/swaps-and-animations.md) — Use when you need to understand how HTMX responses are placed in Rock mobile apps, including swap strategies, animation modifiers, and targeting requirements
-- [Inheritance](references/inheritance.md) — Use when asking how Hx attributes cascade down the visual tree, what properties inherit versus stay per-element, or how to avoid repeating declarations in containers
-- [Triggers](references/triggers.md) — Use when user asks how to change when a Helix request fires, like on load, text change, focus loss, or custom event triggers
-- [Forms and Values](references/forms-and-values.md) — Use when building mobile forms with HelixForm, handling form submission, validation, and input naming conventions in Rock Mobile applications
-- [Indicators and Errors](references/indicators-and-errors.md) — Use when handling loading indicators, spinners, error messages, confirmation dialogs, or user prompts during HTMX requests in MAUI mobile apps
-- [Endpoint Responses](references/endpoint-responses.md) — Use when building endpoint responses that return XAML fragments and need to configure response headers like HX-Redirect, HX-Refresh, or X-Helix-Command for mobile apps
-- [Cover Sheets](references/cover-sheets.md) — Use when presenting detail views as sliding cover sheets over the current screen instead of replacing content
-- [Data Lists and Paging](references/data-lists-and-paging.md) — Use when implementing virtualized lists, feeds, or long rosters that load data on scroll with native paging in Rock mobile apps
-- [Tips and Tricks](references/helix-lava-applications-tips-and-tricks.md) — Use when optimizing mobile app performance by reducing network requests and preventing screen layout shifts during page load
-- [Attribute Reference](references/attribute-reference.md) — Use when you need to look up all available Hx.* attributes for Rock mobile views and their reserved values
 - [Performance](references/performance.md) — Use when optimizing XAML layout performance, choosing between layout types, or reducing view hierarchy overhead in Rock Mobile apps
+- [Proximity Attendance](references/proximity-attendance.md) — Use when configuring automatic check-in/check-out via Bluetooth beacons or implementing proximity-based attendance tracking in mobile apps
+- [Render Pipeline](references/render-pipeline.md) — Use when understanding how Rock Mobile renders screens from server-defined pages through multiple processing stages including Lava templating and XAML parsing
+- [Static Resources](references/static-resources.md) — Use when building reusable data resources with Lava or creating shared templates for Rock mobile views
 - [Tips and Tricks](references/essentials-tips-and-tricks.md) — Use when customizing layout spacing, device-specific styling, string formatting in bindings, or handling spacing between controls in Rock Mobile layouts
 - [Custom Site Settings](references/custom-site-settings.md) — Use when a user needs to configure custom settings, feature flags, or styling values for mobile applications using persisted datasets
 - [Migrating to .NET MAUI (V6)](references/migrating-to-net-maui-v6.md) — Use when users need guidance on upgrading Rock Mobile applications from Xamarin Forms V5 to .NET MAUI V6, including layout changes and migration steps
@@ -133,17 +119,27 @@ This skill bundles 119 references from 3 sources. Load topics on demand via the 
 - [StartLiveActivity](references/startliveactivity.md) — Use when building iOS Lock Screen and Dynamic Island status cards that display real-time information like check-ins, countdowns, or progress updates
 - [UpdateLiveActivity](references/updateliveactivity.md) — Use when updating an active Live Activity on iOS Lock Screen or Dynamic Island with new content like progress, timers, or detail values
 - [UpdatePersonProfilePhoto](references/updatepersonprofilephoto.md) — Use when user needs to update a person's profile photo in Rock mobile app, including camera capture or photo library upload
+- [🧬 Helix (Lava Applications)](references/helix-lava-applications.md) — Use when building dynamic mobile screens with XAML templates using Helix and Lava Applications in Rock
+- [Writing Fragments](references/writing-fragments.md) — Use when building XAML fragments for Rock Mobile endpoints, understanding fragment syntax rules, namespace requirements, and how Lava template rendering works on the server
+- [Requests and Targeting](references/requests-and-targeting.md) — Use when understanding how to define HTTP requests in Rock Mobile Helix interactions, including verbs, targets, routes, and request syntax
+- [Swaps and Animations](references/swaps-and-animations.md) — Use when you need to understand how HTMX responses are placed in Rock mobile apps, including swap strategies, animation modifiers, and targeting requirements
+- [Inheritance](references/inheritance.md) — Use when asking how Hx attributes cascade down the visual tree, what properties inherit versus stay per-element, or how to avoid repeating declarations in containers
+- [Triggers](references/triggers.md) — Use when user asks how to change when a Helix request fires, like on load, text change, focus loss, or custom event triggers
+- [Forms and Values](references/forms-and-values.md) — Use when building mobile forms with HelixForm, handling form submission, validation, and input naming conventions in Rock Mobile applications
+- [Indicators and Errors](references/indicators-and-errors.md) — Use when handling loading indicators, spinners, error messages, confirmation dialogs, or user prompts during HTMX requests in MAUI mobile apps
+- [Endpoint Responses](references/endpoint-responses.md) — Use when building endpoint responses that return XAML fragments and need to configure response headers like HX-Redirect, HX-Refresh, or X-Helix-Command for mobile apps
+- [Cover Sheets](references/cover-sheets.md) — Use when presenting detail views as sliding cover sheets over the current screen instead of replacing content
+- [Data Lists and Paging](references/data-lists-and-paging.md) — Use when implementing virtualized lists, feeds, or long rosters that load data on scroll with native paging in Rock mobile apps
+- [Tips and Tricks](references/helix-lava-applications-tips-and-tricks.md) — Use when optimizing mobile app performance by reducing network requests and preventing screen layout shifts during page load
+- [Attribute Reference](references/attribute-reference.md) — Use when you need to look up all available Hx.* attributes for Rock mobile views and their reserved values
 - [Walkthrough](references/walkthrough.md) — Use when building responsive mobile UI layouts with Rock Mobile styling utilities, typography, colors, and component styling for XAML views
-- [Colors](references/style-guide-colors.md) — Use when customizing colors, implementing dark mode responsiveness, or applying color utility classes in Rock Mobile applications
+- [Colors](references/colors.md) — Use when building responsive applications in Rock Mobile and need to understand color theory, dark mode support, interface colors, or apply color utility classes
 - [Typography](references/typography.md) — Use when building Rock Mobile interfaces and need to configure fonts, font weights, or text sizes across iOS and Android platforms
 - [Utilities](references/utilities.md) — Use when styling Rock Mobile applications with utility CSS classes for margins, padding, opacity, visibility, spacing, and grid layouts
 - [Shell Components](references/shell-components.md) — Use when styling mobile shell UI components like navigation bar, tab bar, status bar, and their colors, transparency, and blur effects
-- [Colors](references/legacy-colors.md) — Use when you need to configure color schemes, hex color values, interface colors, or access predefined color palettes for Rock mobile applications
-- [Alpha Transparency](references/alpha-transparency.md) — Use when user needs to convert between hexadecimal opacity codes and percentage values for Xamarin Forms colors
-- [Text Size](references/text-size.md) — Use when customizing text sizes in Xamarin.Forms controls with platform-specific sizing standards and user font scaling support
-- [iOS Shadows](references/ios-shadows.md) — Use when styling UI elements in Rock Mobile with shadows, frames, drop shadows on iOS, or customizing tag appearance with CSS
-- [Button](references/button.md) — Use when styling buttons in Rock Mobile with different colors, sizes, outline styles, and alignment options
+- [Buttons](references/buttons.md) — Use when styling buttons with color variants, outlines, link styles, or sizes in Rock Mobile applications
 - [Custom CSS](references/custom-css.md) — Use when styling Rock Mobile apps with CSS, including inline styles, global styles, utility classes for platforms/devices, and targeting pages or blocks
+- [Legacy Styling (Deprecated)](references/legacy-styling-deprecated.md) — Use when migrating Rock mobile apps from Legacy or Blended style frameworks to Default, or styling mobile components with colors, borders, and CSS utility classes
 - [Custom Blocks](references/custom-blocks.md) — Use when building custom mobile block types in Rock with C# instead of Lava, including configuration, mobile UI markup, and callback handling
 - [App Store Product Page](references/app-store-product-page.md) — Use when optimizing the Rock Mobile app's App Store product page including name, icon, subtitle, and screenshots to improve discoverability and downloads
 - [Publishing Requirements](references/publishing-requirements.md) — Use when user asks about Apple App Store or Google Play publishing requirements, policies, account deletion, audio playback, or mobile app approval guidelines

@@ -76,7 +76,7 @@ Inline what is fast and certain. Fetch what is slow or changeable.
 
 ### Mobile differences
 
-**Inlined output is not a fragment.** It is written into your template as text before the app ever sees it, so the [one-root-element rule](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/writing-fragments) does not apply. It can emit siblings, as long as the surrounding XAML makes that valid. Anything it declares, `Hx.Id` values included, becomes an ordinary part of the page.
+**Inlined output is not a fragment.** It is written into your template as text before the app ever sees it, so the [one-root-element rule](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/writing-fragments) does not apply. It can emit siblings, as long as the surrounding XAML makes that valid. Anything it declares, `Hx.Id` values included, becomes an ordinary part of the page.
 
 **No Helix request means no Helix headers.** The endpoint renders against the request already in flight for the page, so `X-Helix-Client`, `X-Helix-Shell-Version` and `X-Helix-Prompt` are absent. An endpoint that branches on those, or on `ClientType`, will not necessarily behave the same inlined as it does when fetched. Write endpoints you intend to inline so they do not care.
 
@@ -93,11 +93,11 @@ The person taps into a detail screen, changes something, and comes back. The sum
 | `Hx.Trigger="appear"` | Re-fetches that one element every time the page appears | One request for one region |
 | `HX-Refresh: true` | Reloads the page, so every block on it re-renders | A full page rebuild |
 
-Prefer `appear` and keep the refresh scoped to the part that actually goes stale. On a screen people bounce in and out of, add `throttle` so a quick there-and-back does not fire a second request. [Triggers](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/triggers) has examples of both.
+Prefer `appear` and keep the refresh scoped to the part that actually goes stale. On a screen people bounce in and out of, add `throttle` so a quick there-and-back does not fire a second request. [Triggers](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/triggers) has examples of both.
 
 When the content should stay current while the person is still looking at it, not just when they come back, `Hx.Trigger="every 30s"` is the tool, since it polls on that interval while the page is on screen.
 
-Reach for `HX-Refresh` when a write invalidated more of the screen than you can reasonably point at, or when the change came from a cover sheet, which cannot target ids on the page it covers. See [Endpoint Responses](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/endpoint-responses).
+Reach for `HX-Refresh` when a write invalidated more of the screen than you can reasonably point at, or when the change came from a cover sheet, which cannot target ids on the page it covers. See [Endpoint Responses](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/endpoint-responses).
 
 ---
 
@@ -169,23 +169,23 @@ Helix follows the web Helix subset that makes sense in MAUI, not the full HTMX s
 
 These are not missing features, they are behaviors that will surprise you. Each is covered in detail on its own page.
 
-- **`Border` cannot be an `inner` target.** It is neither a `ContentView` nor a `Layout`. Target a layout inside it. See [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/swaps-and-animations).
-- **A request with no `Hx.Target` swaps into the element that made it.** On a `Button` or another control that cannot hold content, a response body shows an error. Name a target. See [Requests and Targeting](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/requests-and-targeting).
-- **A failed request that was going to `append` replaces the target's contents** with the error, because errors are placed with an `inner` swap. Declare an `Hx.Notification` slot on anything that appends. See [Indicators and Errors](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/indicators-and-errors).
-- **`changed` silently blocks every request on a control that has no value**, such as a `Label`, a layout, or a bare MAUI `Picker`. It only works on inputs. See [Triggers](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/triggers).
-- **`Unfocused` wires on anything but only fires on focusable controls.** See [Triggers](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/triggers).
-- **An unknown trigger event name silently becomes a tap.** See [Triggers](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/triggers).
-- **`appear` is not `revealed`.** `appear` fires when the *page* comes into view and is implemented; `revealed` is about the *element* scrolling into the viewport and is not. An element low on a long page fires its `appear` as soon as the page opens. See [Triggers](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/triggers).
-- **An error placed next to a trigger can land in the wrong `Grid` cell**, overlapping the first cell rather than appearing below the trigger. Most likely on a Load More button using `outer` on `this`. An `Hx.Notification` slot avoids it. See [Indicators and Errors](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/indicators-and-errors).
-- **Id lookups are case-sensitive** while almost everything else is not. See [Attribute Reference](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/attribute-reference).
-- **`after` does not give you infinite scroll on its own.** See [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/swaps-and-animations). For scroll paging in a list, `items-append` with an `X-Helix-Next` response header covers it. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/data-lists-and-paging).
+- **`Border` cannot be an `inner` target.** It is neither a `ContentView` nor a `Layout`. Target a layout inside it. See [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/swaps-and-animations).
+- **A request with no `Hx.Target` swaps into the element that made it.** On a `Button` or another control that cannot hold content, a response body shows an error. Name a target. See [Requests and Targeting](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/requests-and-targeting).
+- **A failed request that was going to `append` replaces the target's contents** with the error, because errors are placed with an `inner` swap. Declare an `Hx.Notification` slot on anything that appends. See [Indicators and Errors](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/indicators-and-errors).
+- **`changed` silently blocks every request on a control that has no value**, such as a `Label`, a layout, or a bare MAUI `Picker`. It only works on inputs. See [Triggers](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/triggers).
+- **`Unfocused` wires on anything but only fires on focusable controls.** See [Triggers](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/triggers).
+- **An unknown trigger event name silently becomes a tap.** See [Triggers](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/triggers).
+- **`appear` is not `revealed`.** `appear` fires when the *page* comes into view and is implemented; `revealed` is about the *element* scrolling into the viewport and is not. An element low on a long page fires its `appear` as soon as the page opens. See [Triggers](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/triggers).
+- **An error placed next to a trigger can land in the wrong `Grid` cell**, overlapping the first cell rather than appearing below the trigger. Most likely on a Load More button using `outer` on `this`. An `Hx.Notification` slot avoids it. See [Indicators and Errors](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/indicators-and-errors).
+- **Id lookups are case-sensitive** while almost everything else is not. See [Attribute Reference](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/attribute-reference).
+- **`after` does not give you infinite scroll on its own.** See [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/swaps-and-animations). For scroll paging in a list, `items-append` with an `X-Helix-Next` response header covers it. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/data-lists-and-paging).
 
 ## Common patterns
 
 These patterns come up often when building a screen. Each one is covered on the page that owns it:
 
-- **Load More** without stranding the button: `outer` targeting `this`. See [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/swaps-and-animations).
-- **Scroll-paged lists**: `items-append` with an `X-Helix-Next` header. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/data-lists-and-paging).
-- **Inline field validation**: `Hx.Target="this"` on a layout that wraps the `FieldContainer`, not on the input or the container itself. See [Forms and Values](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/forms-and-values).
-- **An error slot** so a failed `append` does not wipe the list it was appending to. See [Indicators and Errors](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/indicators-and-errors).
-- **Declaring the target once** on a container and letting swapped-in fragments inherit it. See [Inheritance](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/inheritance).
+- **Load More** without stranding the button: `outer` targeting `this`. See [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/swaps-and-animations).
+- **Scroll-paged lists**: `items-append` with an `X-Helix-Next` header. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/data-lists-and-paging).
+- **Inline field validation**: `Hx.Target="this"` on a layout that wraps the `FieldContainer`, not on the input or the container itself. See [Forms and Values](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/forms-and-values).
+- **An error slot** so a failed `append` does not wipe the list it was appending to. See [Indicators and Errors](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/indicators-and-errors).
+- **Declaring the target once** on a container and letting swapped-in fragments inherit it. See [Inheritance](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/inheritance).

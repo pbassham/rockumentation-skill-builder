@@ -7,6 +7,10 @@ sourceLabel: Mobile Docs
 
 Mobile3.0  Core13.3
 
+Warning
+
+This legacy block will be removed in Rock Core 22. Replace it with the new [Connection Request List](https://community.rockrms.com/developer/mobile-docs/essentials/blocks/connection/connection-request-list) block.
+
 This block is used to display a list of Connection Requests for a single connection opportunity. If you are unfamiliar with Connections in Rock, please refer to the [connections manual](https://community.rockrms.com/Rock/BookContent/39#connections).
 
 Note

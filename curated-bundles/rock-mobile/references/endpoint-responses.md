@@ -11,7 +11,7 @@ Your endpoint's job is to return a XAML fragment. It can also send response head
 
 | Response | What the app does |
 | --- | --- |
-| **2xx with a body** | Treats the body as a XAML fragment and swaps it per the initiator's target and swap. For an items swap, the body is a JSON array instead. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/data-lists-and-paging). |
+| **2xx with a body** | Treats the body as a XAML fragment and swaps it per the initiator's target and swap. For an items swap, the body is a JSON array instead. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/data-lists-and-paging). |
 | **2xx with an empty body** | No swap. This is a valid fire-and-forget response, not an error, and response headers such as `X-Helix-Command` are still honored. For an items swap it counts as an empty array. |
 | **Non-2xx** | Treats the body as a **plain text message** and shows it in an error notification. |
 
@@ -28,7 +28,7 @@ Never return a XAML fragment with an error status code. Non-2xx bodies are never
 | `HX-Retarget` | Override the request's target id for this response. |
 | `HX-Reswap` | Override the request's swap strategy for this response. |
 | `X-Helix-Command` / `X-Helix-Command-Parameter` | **Mobile only.** Run a named client command. |
-| `X-Helix-Next` | **Mobile only.** The next page's route for an items swap. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/data-lists-and-paging). |
+| `X-Helix-Next` | **Mobile only.** The next page's route for an items swap. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/data-lists-and-paging). |
 
 All of them are set the same way, with the existing `httpresponse` Lava command, and a template can send more than one. No server changes are needed.
 
@@ -72,7 +72,7 @@ Reloads the current page, so every block on it re-renders.
 ```
 - **Only the exact value `true` does anything**, case-insensitively. Any other value, including `1` or `yes`, is ignored and the response swaps normally.
 - This is the blunt instrument. Prefer swapping the one region that changed, and reach for a refresh when a write invalidated more of the screen than you can reasonably target.
-- It is one way to re-run an `Hx.Trigger="load"` fragment, since `load` never fires twice on the same element. For the specific case of refreshing when the person returns to a screen, `Hx.Trigger="appear"` is the lighter tool: it re-fetches one element instead of rebuilding the page. See [Triggers](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/triggers).
+- It is one way to re-run an `Hx.Trigger="load"` fragment, since `load` never fires twice on the same element. For the specific case of refreshing when the person returns to a screen, `Hx.Trigger="appear"` is the lighter tool: it re-fetches one element instead of rebuilding the page. See [Triggers](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/triggers).
 
 ### HX-Retarget
 
@@ -135,9 +135,9 @@ It accepts **both** vocabularies, so a shared endpoint can emit one value that w
 {% endhttpresponse %}
 ```
 
-The strategy you name still has to suit the target. `HX-Reswap` overrides your `Hx.Swap`, it does not exempt you from the target type rules in [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/swaps-and-animations), and an unknown strategy is an error.
+The strategy you name still has to suit the target. `HX-Reswap` overrides your `Hx.Swap`, it does not exempt you from the target type rules in [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/swaps-and-animations), and an unknown strategy is an error.
 
-`HX-Reswap` goes through the same parser `Hx.Swap` does, so it can carry the [animation modifiers](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/swaps-and-animations) too. That lets an endpoint pick the motion to match the content it is returning:
+`HX-Reswap` goes through the same parser `Hx.Swap` does, so it can carry the [animation modifiers](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/swaps-and-animations) too. That lets an endpoint pick the motion to match the content it is returning:
 
 ```
 {% comment %} An empty state replaces the list, and should fade rather than slide. {% endcomment %}
@@ -177,7 +177,7 @@ The mobile-only extension to the header channel. It runs one of the app's named 
 
 ## From a cover sheet
 
-`HX-Redirect` and `HX-Refresh` act on the **presenting page**, and they do **not** dismiss the sheet. Refreshing the presenting page is the supported way for a sheet to update it, since a sheet cannot target ids on the page. See [Cover Sheets](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/cover-sheets).
+`HX-Redirect` and `HX-Refresh` act on the **presenting page**, and they do **not** dismiss the sheet. Refreshing the presenting page is the supported way for a sheet to update it, since a sheet cannot target ids on the page. See [Cover Sheets](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/cover-sheets).
 
 ## Caching and rate limiting
 

@@ -9,7 +9,7 @@ Mobile20.0  Core20.0
 
 **Helix** lets you build dynamic, interactive screens in the mobile app without writing a single line of C#. It is built on Rock's **Lava Applications**: an endpoint's Code Template emits XAML instead of HTML, the app swaps that XAML into the live page, and the person never leaves the screen they were on. Helix needs Rock 20.0 or later on the server and version 20.0 or later of the app.
 
-If you have used HTMX on the web, this will feel immediately familiar. Helix is Rock's HTMX-based approach, and the mobile vocabulary is a deliberate port of it. If you have used the mobile Content block's Callbacks, you already know most of the idea: Helix is that same swap loop, generalized so **any** element can start a request and **any** named element on the page can receive the result. Read [Writing Fragments](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/writing-fragments) before you write your first endpoint.
+If you have used HTMX on the web, this will feel immediately familiar. Helix is Rock's HTMX-based approach, and the mobile vocabulary is a deliberate port of it. If you have used the mobile Content block's Callbacks, you already know most of the idea: Helix is that same swap loop, generalized so **any** element can start a request and **any** named element on the page can receive the result. Read [Writing Fragments](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/writing-fragments) before you write your first endpoint.
 
 ## Your first Helix screen
 
@@ -47,7 +47,7 @@ Three pieces: an element to receive the content, an element to go get it, and an
 
 ## Key concepts
 
-**All Lava runs on the server.** The app receives the rendered output, so a fragment is a snapshot of the moment it was served. See [Writing Fragments](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/writing-fragments).
+**All Lava runs on the server.** The app receives the rendered output, so a fragment is a snapshot of the moment it was served. See [Writing Fragments](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/writing-fragments).
 
 **One request, one target.** A response has a single root element and lands in one place. There are no out-of-band swaps and no response content selection.
 
@@ -83,7 +83,7 @@ Any of them may carry a query string, and query string values stay in the URL fo
 
 ## Request headers
 
-Every Helix request identifies itself as the app, with `X-Helix-Client: RockMobile` and the app version in `X-Helix-Shell-Version`. It also carries the signed-in person's credentials, so `CurrentPerson` resolves and your Execute security verbs are enforced exactly as they are for a browser. [Attribute Reference](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/attribute-reference) lists every header.
+Every Helix request identifies itself as the app, with `X-Helix-Client: RockMobile` and the app version in `X-Helix-Shell-Version`. It also carries the signed-in person's credentials, so `CurrentPerson` resolves and your Execute security verbs are enforced exactly as they are for a browser. [Attribute Reference](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/attribute-reference) lists every header.
 
 To serve both a browser and the app from one endpoint, branch on the **ClientType** merge field rather than reading the header yourself. It is `Mobile` for the app and `Web` for everything else:
 
@@ -99,6 +99,6 @@ To serve both a browser and the app from one endpoint, branch on the **ClientTyp
 
 Note
 
-`ClientType` is a rendering hint, never an authorization input. It is derived from a header that any caller can send, so branch presentation on it and never gate data access on it. See [Security](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/security).
+`ClientType` is a rendering hint, never an authorization input. It is derived from a header that any caller can send, so branch presentation on it and never gate data access on it. See [Security](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/security).
 
 ## In this section

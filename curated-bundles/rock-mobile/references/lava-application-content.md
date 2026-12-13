@@ -27,7 +27,7 @@ Displays content from a Lava Application and hosts its Helix interactions.
 
 ## Using it with Helix
 
-Helix attributes work in any block, including a plain Content block. What this block adds is a home for an application: a known application to resolve routes against, a server-rendered first screen with the application's merge fields, and a first load that can itself be a Helix request. See [Requests and Targeting](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/requests-and-targeting) for the attributes themselves.
+Helix attributes work in any block, including a plain Content block. What this block adds is a home for an application: a known application to resolve routes against, a server-rendered first screen with the application's merge fields, and a first load that can itself be a Helix request. See [Requests and Targeting](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/requests-and-targeting) for the attributes themselves.
 
 ### The ambient application
 
@@ -41,7 +41,7 @@ When Application is set, any Helix route inside the block can name just the endp
 <Button Text="Join" Hx.Post="^/group-toolbox/join" Hx.Target="JoinStatus" />
 ```
 - The short form resolves against the **nearest** enclosing Lava Application Content block that has an Application set.
-- It also applies to routes the endpoint sends back, such as an `X-Helix-Next` page route for a list inside the block. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/data-lists-and-paging).
+- It also applies to routes the endpoint sends back, such as an `X-Helix-Next` page route for a list inside the block. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/data-lists-and-paging).
 - Outside such a block, or when Application is empty, a short route fails with a message telling you to use the long form, and no request is sent.
 - The long form `^/application-slug/endpoint-slug` always works, inside this block or not, and can call endpoints in a different application from the one selected.
 
@@ -74,7 +74,7 @@ With Initial Endpoint set, the block itself is the request's initiator and its t
 
 - A 2xx body is the block's XAML.
 - A non-2xx response, or a network failure, shows an error notification in the block.
-- `HX-Redirect`, `HX-Refresh`, and `X-Helix-Command` are honored. See [Endpoint Responses](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/endpoint-responses).
+- `HX-Redirect`, `HX-Refresh`, and `X-Helix-Command` are honored. See [Endpoint Responses](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/endpoint-responses).
 
 Initial Template content arrives through the block's own block action instead, the same way a Content block's dynamic content does, and a failure there also shows as an error notification in the block.
 
@@ -86,7 +86,7 @@ Initial Template content arrives through the block's own block action instead, t
 4. The Application list shows every Lava Application, active or not. Requests to an inactive application fail with a *Could not find Lava Application* error.
 5. Initial Endpoint must point at an endpoint whose HTTP method is GET.
 6. Commands sent with `X-Helix-Command` run against the block, so `PopPage`, `ShowToast`, and the other standard commands work from any endpoint the block calls.
-7. For ways to structure a Lava Application across screens, see [Tips and Tricks](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/tips-and-tricks).
+7. For ways to structure a Lava Application across screens, see [Tips and Tricks](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/tips-and-tricks).
 
 ---
 

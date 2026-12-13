@@ -74,7 +74,7 @@ Here is an example of a deep link configured - when `example.com/m/christmas` is
 | Fallback Page | The page to fall back to if someone does not have the application installed. |
 | Fallback URL | The URL to fall back to if someone does not have the application installed. |
 
-You should take a look at [passing parameters to the fallback](https://community.rockrms.com/developer/mobile-docs/essentials/advanced-topics/deep-linking#passing-parameters).
+You should take a look at [passing parameters to the fallback](https://community.rockrms.com/developer/mobile-docs/essentials/deep-linking#passing-parameters).
 
 ## Passing Parameters
 

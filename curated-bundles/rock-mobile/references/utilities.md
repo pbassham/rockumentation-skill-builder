@@ -232,3 +232,32 @@ This property allows you to add a shadow to Labels. The syntax looks like this:
     -rock-text-shadow: 2 2 4 black;
 }
 ```
+
+## Shadows
+
+To give an element a soft drop shadow, add the `.card-box-shadow` class, or set `-rock-box-shadow: true;` in your own CSS. It draws a light black shadow 4 units below the element with a blur radius of 8, on both iOS and Android.
+
+```
+.event-card {
+    -rock-box-shadow: true;
+}
+```
+```
+<Border StyleClass="bg-interface-softest, rounded, p-16, card-box-shadow">
+    <Label Text="Lots of trouble. Lots of bubble." />
+</Border>
+```
+
+For a different color, offset or strength, set the element's `Shadow` property in XAML instead.
+
+```
+<Border StyleClass="bg-interface-softest, rounded, p-16">
+    <Border.Shadow>
+        <Shadow Brush="Black"
+            Offset="0,8"
+            Radius="16"
+            Opacity="0.2" />
+    </Border.Shadow>
+    <Label Text="Lots of trouble. Lots of bubble." />
+</Border>
+```

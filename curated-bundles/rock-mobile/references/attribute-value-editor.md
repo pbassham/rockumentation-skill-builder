@@ -33,7 +33,7 @@ Note: Only a subset of Rock field types are supported. You can find a list of th
 </Rock:FieldContainer>
 ```
 
-The above example creates a field on the screen that the user can use to enter a date. For normal uses, you would just use a [DatePicker](https://community.rockrms.com/developer/mobile-docs/styling/legacy/styling-components/form-fields) view instead. But remember this is intended to provide you with a value in the proper format to be stored in an Attribute Value. A more realistic example (in C#) is below.
+The above example creates a field on the screen that the user can use to enter a date. For normal uses, you would just use a [DatePicker](https://community.rockrms.com/developer/mobile-docs/essentials/controls/form-fields/date-picker) view instead. But remember this is intended to provide you with a value in the proper format to be stored in an Attribute Value. A more realistic example (in C#) is below.
 
 ```
 var attr = CurrentPerson.Attributes["BaptismDate"];

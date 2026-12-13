@@ -75,7 +75,15 @@ Once you're finished testing a pre-release build, we recommend switching back to
 
 ## ✨ Releases {#releases}
 
-# ✨ Releases
+Each page here is an upgrade guide for one release. It lists what to check, change or plan for when you move to that version, and links to the documentation pages that cover each item. Not every release has one.
+
+Where to look:
+
+| You want to... | Go to |
+| --- | --- |
+| See what shipped in a release | [Release notes](https://www.rockrms.com/releasenotes) |
+| Upgrade, or catch up from an older version | The guide for each version you're moving through |
+| Learn how a feature works | Its page in these docs, which is always the source of truth |
 
 ---
 

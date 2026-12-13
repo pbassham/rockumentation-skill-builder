@@ -123,7 +123,7 @@ This is useful for an existing application when it comes time to migrate to the 
 
 ### Legacy
 
-Maintain the same exact styling patterns as any mobile shell application before V6. This is the default for existing applications. You can view the legacy documentation [here](https://community.rockrms.com/developer/mobile-docs/styling/legacy).
+Maintain the same exact styling patterns as any mobile shell application before V6. This is the default for existing applications. You can view the legacy documentation [here](https://community.rockrms.com/developer/mobile-docs/styling/legacy-styling-deprecated).
 
 ---
 
@@ -161,9 +161,3 @@ Example:
 ```
 
 ![](https://community.rockrms.com/GetImage.ashx?Id=71442)
-
----
-
-## Legacy {#styling-legacy}
-
-This contains the styling documentation for applications targeting a Rock version <17 or mobile shell version <6.

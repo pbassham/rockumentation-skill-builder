@@ -77,7 +77,7 @@ Because each OS has a unique reference for similar outputs, you might consider u
 .android .font-weight-medium { font-family: sans-serif-medium; }
 ```
 
-Read more about [Targeting Platforms](https://community.rockrms.com/developer/mobile-docs/styling/legacy/custom-css#targeting-platforms) with CSS.
+Read more about [Targeting Platforms](https://community.rockrms.com/developer/mobile-docs/styling/style-guide/custom-css#targeting-platforms) with CSS.
 
 ### Sizes
 
@@ -105,4 +105,58 @@ These classes are only used to determine the size of text in Rock Mobile. To lea
     <Label Text="{{ CurrentPerson.FirstName | Escape }}" StyleClass="title2" />
     <Label Text="{{ CurrentPerson.Email | Escape }}" StyleClass="subheadline" />
 </VerticalStackLayout>
+```
+
+## Bold & Italic
+
+Use `.bold` and `.italic` to set the font style of any text element. They combine with the size classes above.
+
+| Class | Property |
+| --- | --- |
+| .bold | font-style: bold; |
+| .italic | font-style: italic; |
+
+```
+<Label Text="Lots of trouble. Lots of bubble."
+    StyleClass="body, bold" />
+```
+
+## Alignment
+
+These classes set the horizontal alignment of text in a `Label`, `Entry`, `Editor`, `Picker` or `SearchBar`. Left and right map to start and end, so they follow the reading direction of the device language.
+
+| Class | Property |
+| --- | --- |
+| .text-left | text-align: start; |
+| .text-center | text-align: center; |
+| .text-right | text-align: end; |
+| .text-start | text-align: start; |
+| .text-end | text-align: end; |
+
+## Line Height
+
+Leading is the space between the lines of a paragraph. These classes set it as a multiple of the font size.
+
+| Class | Property |
+| --- | --- |
+| .leading-none | line-height: 1; |
+| .leading-tight | line-height: 1.1; |
+| .leading-snug | line-height: 1.2; |
+| .leading-normal | line-height: 1.25; |
+| .leading-relaxed | line-height: 1.4; |
+| .leading-loose | line-height: 1.6; |
+
+![](https://community.rockrms.com/GetImage.ashx?Id=67107)
+
+## Links
+
+Add the `.link` class to a Label to give it the link color. It uses the Primary Strong application color, so it adapts to dark mode with the rest of your colors.
+
+| Class | Property |
+| --- | --- |
+| .link | color: ?color-primary-strong; |
+
+```
+<Label Text="View all events"
+    StyleClass="body, link" />
 ```

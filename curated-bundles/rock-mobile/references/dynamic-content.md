@@ -146,3 +146,9 @@ So how do you know why your Event Handler is being executed? As you saw, there i
 - Resize: This event is initiated when the available screen space has changed, such as a rotation.
 
 We just mentioned above "pre-defined" events. You can initiate your own events with the LavaEvent command. The name of the event you wish to trigger is specified by the CommandParameter. This means you can set up a button on-screen that will trigger a custom Lava event and then you can update your PageValues any way you wish.
+
+---
+
+## Features {#features}
+
+## Overview

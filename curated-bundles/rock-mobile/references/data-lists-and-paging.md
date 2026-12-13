@@ -11,7 +11,7 @@ This is how you build a long roster, a search screen, or any feed that is too bi
 
 ## When to use it
 
-`append` and a Load More button, described in [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/swaps-and-animations), work well for short lists. Every row becomes a real control inside a layout, nothing is recycled, and each batch nests one layout deeper than the last. That is fine for a few dozen rows and gets heavier from there.
+`append` and a Load More button, described in [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/swaps-and-animations), work well for short lists. Every row becomes a real control inside a layout, nothing is recycled, and each batch nests one layout deeper than the last. That is fine for a few dozen rows and gets heavier from there.
 
 Reach for an items swap when:
 
@@ -33,7 +33,7 @@ Both are set with `Hx.Swap`, like any other strategy, and both are mobile only. 
 
 - **Animation modifiers are ignored.** The list animates its own inserts, so `items-append animate:fade` parses but behaves exactly like `items-append`.
 - **The app owns the list's items once an items swap has run.** Do not also set `ItemsSource`. If the list already has one, the first response replaces it.
-- **`HX-Reswap` and `HX-Retarget` can move a response into or out of an items strategy.** The target rules are checked again against what the response will actually do. See [Endpoint Responses](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/endpoint-responses).
+- **`HX-Reswap` and `HX-Retarget` can move a response into or out of an items strategy.** The target rules are checked again against what the response will actually do. See [Endpoint Responses](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/endpoint-responses).
 
 ### Target types
 
@@ -49,7 +49,7 @@ Anything else is an error. A `VerticalStackLayout`, a layout using `BindableLayo
 
 A list that fires its own request, with no `Hx.Target` on it or any ancestor, targets itself. That is the usual setup: the list loads on `load` and fills itself.
 
-`Hx.Target` inherits, though. If a container above the list declares a target for its buttons, the list inherits that too, and its JSON heads for the wrong element and fails the target check. Writing `Hx.Target="this"` on the list makes it immune to whatever its ancestors declare. See [Inheritance](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/inheritance).
+`Hx.Target` inherits, though. If a container above the list declares a target for its buttons, the list inherits that too, and its JSON heads for the wrong element and fails the target check. Writing `Hx.Target="this"` on the list makes it immune to whatever its ancestors declare. See [Inheritance](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/inheritance).
 
 ## Response format
 
@@ -175,7 +175,7 @@ Point a search field at the list with `items-replace`, and each search swaps in 
            Hx.Trigger="TextChanged changed delay:400ms" />
 ```
 
-The field's value is included automatically under its `Hx.Id`, so the endpoint reads it as `QueryString.q`. `changed` skips events where the text did not really change, and `delay:400ms` waits for a pause in typing before sending. See [Triggers](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/triggers) and [Forms and Values](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/forms-and-values).
+The field's value is included automatically under its `Hx.Id`, so the endpoint reads it as `QueryString.q`. `changed` skips events where the text did not really change, and `delay:400ms` waits for a pause in typing before sending. See [Triggers](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/triggers) and [Forms and Values](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/forms-and-values).
 
 What `items-replace` takes care of for you:
 
@@ -197,7 +197,7 @@ A `CollectionView` shows its `EmptyView` whenever it has no items, which would i
 
 ## Indicators
 
-**Put `Hx.Indicator` on the list to cover page fetches.** A page request is fired by the list itself, so the list is its initiator and its `Hx.Indicator` is the one shown. Put one on the search field to cover searches. Both can point at the same element. See [Indicators and Errors](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/indicators-and-errors).
+**Put `Hx.Indicator` on the list to cover page fetches.** A page request is fired by the list itself, so the list is its initiator and its `Hx.Indicator` is the one shown. Put one on the search field to cover searches. Both can point at the same element. See [Indicators and Errors](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/indicators-and-errors).
 
 ```
 <Grid RowDefinitions="*">
@@ -340,7 +340,7 @@ A leader opens a group and sees its active members, can search by name, and scro
 ]
 ```
 
-**Endpoint settings:** slug `members`, HTTP method GET, Content Type `application/json`, and **Sql** in Enabled Lava Commands. Grant Execute to the people who should be able to call it, and see [Security](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/security) before you do.
+**Endpoint settings:** slug `members`, HTTP method GET, Content Type `application/json`, and **Sql** in Enabled Lava Commands. Grant Execute to the people who should be able to call it, and see [Security](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/security) before you do.
 
 How the pieces fit:
 
@@ -358,4 +358,4 @@ How the pieces fit:
 - **Grouped lists are not supported.** The response is a flat array and the list is not grouped, even if you set `IsGrouped`.
 - **The template is fixed by the page.** The endpoint sends data, not XAML, so every row uses the item template the page declared.
 
-For more patterns, see [Tips and Tricks](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/tips-and-tricks) and [Limitations](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/limitations).
+For more patterns, see [Tips and Tricks](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/tips-and-tricks) and [Limitations](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/limitations).

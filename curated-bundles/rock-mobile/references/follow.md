@@ -292,7 +292,7 @@ The `CommandParameter` can either be a plain string that indicates the event nam
 </Button>
 ```
 
-See the Page Events section of [Dynamic Content](https://community.rockrms.com/developer/mobile-docs/essentials/advanced-topics/dynamic-content) for how to handle these events in Lava.
+See the Page Events section of [Dynamic Content](https://community.rockrms.com/developer/mobile-docs/essentials/dynamic-content) for how to handle these events in Lava.
 
 ---
 

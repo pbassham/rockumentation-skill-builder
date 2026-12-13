@@ -11,7 +11,7 @@ Reference to the Lava functionalities and in what context they are available.
 
 Lava in a Rock Mobile block can run in two places: on the server, before the XAML is sent to the app, and on the device, after it arrives. Each block controls this with two checkboxes under Block Settings \> Mobile Settings: **Process Lava On Server** and **Process Lava On Client**. They are independent and can both be enabled.
 
-When both are on, the server always finishes first. Wrap any Lava meant for the device in `{% raw %}` and `{% endraw %}` (the same [raw tag](https://community.rockrms.com/lava/tags/raw-tags) used in server Lava) so the server passes it through untouched. See [Mixing Server and Client Lava](https://community.rockrms.com/essentials/advanced-topics/render-pipeline) in the Render Pipeline article for the full rendering order, a worked example, and the list of blocks that actually honor these two settings. Most blocks show the checkboxes but ignore them; the Content and Hero blocks are the only ones that respect both.
+When both are on, the server always finishes first. Wrap any Lava meant for the device in `{% raw %}` and `{% endraw %}` (the same [raw tag](https://community.rockrms.com/lava/tags/raw-tags) used in server Lava) so the server passes it through untouched. See [Mixing Server and Client Lava](https://community.rockrms.com/developer/mobile-docs/essentials/render-pipeline) in the Render Pipeline article for the full rendering order, a worked example, and the list of blocks that actually honor these two settings. Most blocks show the checkboxes but ignore them; the Content and Hero blocks are the only ones that respect both.
 
 Client-side Lava has a much smaller engine: only filters tagged Mobile, no shortcodes, no entity commands, and a limited set of merge fields (listed under Shell Lava Variables below). The rule of thumb is to do anything that needs data on the server and keep the device pass for things only the device knows.
 
@@ -127,7 +127,7 @@ The Device variable gives you access to the type of device used by the user:
 
 ### PageValues
 
-Page values are used along with Page Events to allow you to customize your user experience. The `PageValues` object is just a dictionary of string/object pairs that you can use any way you want. There is no defined structure to them. You can read more about their use in the [Page Events](https://community.rockrms.com/developer/mobile-docs/essentials/advanced-topics/dynamic-content#page-events) section.
+Page values are used along with Page Events to allow you to customize your user experience. The `PageValues` object is just a dictionary of string/object pairs that you can use any way you want. There is no defined structure to them. You can read more about their use in the [Page Events](https://community.rockrms.com/developer/mobile-docs/essentials/dynamic-content#page-events) section.
 
 ### AppValues
 
@@ -149,7 +149,7 @@ Warning
 
 CurrentPerson requires the standard .ROCK cookie. Rock Mobile is not compatible with other cookie names.  
 
-In addition, the Content block defines these additional variables when processing a callback event. You can check out the [Advanced: Dynamic Content](https://community.rockrms.com/developer/mobile-docs/essentials/advanced-topics/dynamic-content) page for more details on their contents.
+In addition, the Content block defines these additional variables when processing a callback event. You can check out the [Advanced: Dynamic Content](https://community.rockrms.com/developer/mobile-docs/essentials/dynamic-content) page for more details on their contents.
 
 - Command
 - Parameters

@@ -139,7 +139,7 @@ When including Psalms in the reading Reference be sure to use Psalms, notPsalm.
 
 ### Styling
 
-For details on styling this control see the [Bible Styling](https://community.rockrms.com/developer/mobile-docs/styling/legacy/styling-components/bible#bible-reader) page.
+For details on styling this control see the Bible section of the [Legacy Styling (Deprecated)](https://community.rockrms.com/developer/mobile-docs/styling/legacy-styling-deprecated) page.
 
 ### Examples
 

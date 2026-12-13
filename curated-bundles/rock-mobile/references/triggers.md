@@ -60,7 +60,7 @@ Named events are looked up on the control itself, so what is available depends o
 
 **An event name that does not exist falls back to a tap.** `Hx.Trigger="TextChanged"` on a `Label` is not an error. Helix does not find the event, so the element gets a tap gesture instead and your request still fires, just from the wrong interaction.
 
-**`revealed` and `intersect` wire nothing at all.** These are the exception to the tap fallback above, deliberately so: falling back to a surprise tap would be worse than doing nothing. An element with `Hx.Trigger="revealed"` is simply inert, with no error to tell you why, so do not reach for HTMX's scroll-into-view idiom yet. See [Limitations](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/limitations).
+**`revealed` and `intersect` wire nothing at all.** These are the exception to the tap fallback above, deliberately so: falling back to a surprise tap would be worse than doing nothing. An element with `Hx.Trigger="revealed"` is simply inert, with no error to tell you why, so do not reach for HTMX's scroll-into-view idiom yet. See [Limitations](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/limitations).
 
 ### The "load" trigger
 
@@ -89,13 +89,13 @@ Pair it with `throttle` when the screen is one people bounce in and out of, so a
 Things to know:
 
 - **It fires exactly once per appearance**, no matter which order the platform raises the page's appearance and the element's own load. You will not get a double fire on one platform and a single fire on the other.
-- **A cover sheet is its own page here.** A fragment presented in a sheet hooks the sheet, not the page underneath, matching how sheets scope ids and cancellation. See [Cover Sheets](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/cover-sheets).
-- **Swap with `inner`, not `outer`.** The subscription belongs to the element, so `outer` throws it away along with the element. If the fragment leaves out `Hx.Trigger="appear"`, the region refreshes once and never again. If the fragment declares it again, the new element fires as soon as it loads, its response replaces it with another element that does the same, and the requests never stop. `throttle` does not prevent this, because each new element starts with its own clock. `inner` keeps the element and replaces only its content, so the subscription survives. Return plain content from the endpoint, with no trigger of its own. See [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/swaps-and-animations).
+- **A cover sheet is its own page here.** A fragment presented in a sheet hooks the sheet, not the page underneath, matching how sheets scope ids and cancellation. See [Cover Sheets](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/cover-sheets).
+- **Swap with `inner`, not `outer`.** The subscription belongs to the element, so `outer` throws it away along with the element. If the fragment leaves out `Hx.Trigger="appear"`, the region refreshes once and never again. If the fragment declares it again, the new element fires as soon as it loads, its response replaces it with another element that does the same, and the requests never stop. `throttle` does not prevent this, because each new element starts with its own clock. `inner` keeps the element and replaces only its content, so the subscription survives. Return plain content from the endpoint, with no trigger of its own. See [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/swaps-and-animations).
 - **An element outside a page is not wired**, silently. In practice this only happens in places a fragment does not normally live.
 
 Note
 
-`appear` is not `revealed`. `appear` is about the *page* coming into view; `revealed` is about the *element* scrolling into the viewport, and it is still [not implemented](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/limitations). An element far down a long scroll fires its `appear` when the page opens, whether or not anyone has scrolled to it.
+`appear` is not `revealed`. `appear` is about the *page* coming into view; `revealed` is about the *element* scrolling into the viewport, and it is still [not implemented](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/limitations). An element far down a long scroll fires its `appear` when the page opens, whether or not anyone has scrolled to it.
 
 Note
 
@@ -169,7 +169,7 @@ Use `changed` only on:
 - `Entry`, `Editor`, `SearchBar`
 - `Switch`
 
-See [Forms and Values](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/forms-and-values) for the full mapping.
+See [Forms and Values](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/forms-and-values) for the full mapping.
 
 ## When a trigger fires
 
@@ -183,4 +183,4 @@ The order matters, because each step below explains a symptom that otherwise loo
 
 **Navigating away cancels whatever is in flight**, including a pending `delay`, so a response can never arrive and swap into a screen that is gone.
 
-For what happens once the response arrives, see [Endpoint Responses](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/endpoint-responses).
+For what happens once the response arrives, see [Endpoint Responses](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/endpoint-responses).

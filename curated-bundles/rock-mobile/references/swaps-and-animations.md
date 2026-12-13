@@ -7,7 +7,7 @@ sourceLabel: Mobile Docs
 
 `Hx.Swap` decides how a response is placed once it arrives: whether the fragment replaces the target's content or the target itself, is added alongside what is already there, feeds a list, or is discarded, and whether the change animates.
 
-Which route a request calls and which element receives the response are covered in [Requests and Targeting](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/requests-and-targeting). This page picks up from there, once the target is known.
+Which route a request calls and which element receives the response are covered in [Requests and Targeting](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/requests-and-targeting). This page picks up from there, once the target is known.
 
 ## Swap strategies
 
@@ -23,8 +23,8 @@ Which route a request calls and which element receives the response are covered 
 | `prepend` | Inserts the fragment as the first child | a `Layout` |
 | `after` | Inserts the fragment as the target's next sibling, target stays | any `View` whose **parent** is a flow `Layout`, not a `Grid` or `AbsoluteLayout` |
 | `none` | Discards the body. Response headers are still honored. | anything |
-| `items-append` | Feeds a list from a JSON array response, adding the items after the ones already there. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/data-lists-and-paging) | a `CollectionView`, `CarouselView`, or Rock `ItemsCollection` |
-| `items-replace` | Feeds a list from a JSON array response, replacing the items already there. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/data-lists-and-paging) | a `CollectionView`, `CarouselView`, or Rock `ItemsCollection` |
+| `items-append` | Feeds a list from a JSON array response, adding the items after the ones already there. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/data-lists-and-paging) | a `CollectionView`, `CarouselView`, or Rock `ItemsCollection` |
+| `items-replace` | Feeds a list from a JSON array response, replacing the items already there. See [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/data-lists-and-paging) | a `CollectionView`, `CarouselView`, or Rock `ItemsCollection` |
 
 ```
 <Button Hx.Get="^/group-toolbox/rows?page=2" Hx.Target="RowList" Hx.Swap="append" />
@@ -96,7 +96,7 @@ A `Grid` does not work that way. It positions children by `Grid.Row` and `Grid.C
 
 **This one fails silently.** You get no error notification, because the swap did succeed; the fragment is just in the wrong place. If the element you want to replace is positioned absolutely or flex-tuned, wrap it: put a container in that slot and `inner`\-swap its contents, so the positioned element itself is never replaced.
 
-**After an `outer` swap, re-declare what has to survive.** `outer` replaces the target element itself, so the element carrying its `Hx.Id` and its inheritable attributes is gone. [Inheritance](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/inheritance) keeps this cheap: declare them once on the replacement's own root and the triggers inside it inherit again. `inner` preserves the target, so it needs no re-declaration.
+**After an `outer` swap, re-declare what has to survive.** `outer` replaces the target element itself, so the element carrying its `Hx.Id` and its inheritable attributes is gone. [Inheritance](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/inheritance) keeps this cheap: declare them once on the replacement's own root and the triggers inside it inherit again. `inner` preserves the target, so it needs no re-declaration.
 
 ```
 <!-- Returned by an endpoint, replacing the previous batch via outer. -->
@@ -110,7 +110,7 @@ A `Grid` does not work that way. It positions children by `Grid.Row` and `Grid.C
 
 ### Load More buttons
 
-**`after` does not give you infinite scroll on its own.** That pattern needs two pieces: a `revealed` trigger that fires when an element scrolls into view, and an `after` swap that inserts the next batch beside it. Only the second one exists today. For a list that pages as the person scrolls, feed a `CollectionView` with `items-append` instead, as described in [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/data-lists-and-paging).
+**`after` does not give you infinite scroll on its own.** That pattern needs two pieces: a `revealed` trigger that fires when an element scrolls into view, and an `after` swap that inserts the next batch beside it. Only the second one exists today. For a list that pages as the person scrolls, feed a `CollectionView` with `items-append` instead, as described in [Data Lists and Paging](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/data-lists-and-paging).
 
 Substituting a tap for the missing trigger does not work:
 

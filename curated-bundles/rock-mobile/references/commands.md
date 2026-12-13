@@ -229,7 +229,7 @@ You specify the child commands to execute by using an instance of the `Aggregate
 
 Mobile1.0
 
-Some blocks, currently just the `Content` block, support what is called Callbacks. You can learn more about these in the [Advanced: Dynamic Content](https://community.rockrms.com/developer/mobile-docs/essentials/advanced-topics) and the [Developer](https://community.rockrms.com/developer/mobile-docs/developers/custom-blocks) chapters. But, for our purposes here, you can think of these as an API call back to the server's logic for the block.
+Some blocks, currently just the `Content` block, support callbacks: a call back to the block's logic on the server. [Dynamic Content](https://community.rockrms.com/developer/mobile-docs/essentials/dynamic-content) explains how they work.
 
 If the `CommandParameter` is a plain string, then it is used as the name of the callback function to be queried on the server. If you need to pass any parameters to that function then `CommandParameter` should point to an instance of the `CallbackParameters` object.
 

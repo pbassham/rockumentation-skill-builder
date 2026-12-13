@@ -89,9 +89,9 @@ Every attribute reappears, and each one breaks something different if you leave 
 | `Hx.Target` on the wrapper | the next validation targets the `TextBox` itself instead of the wrapper, and fails with an error |
 | `Hx.Swap` on the wrapper | each validation nests a new wrapper inside the old one instead of replacing it |
 
-That is the standing cost of `outer`: it is the only swap that removes the element carrying your attributes, so the response has to re-declare them. See [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/swaps-and-animations).
+That is the standing cost of `outer`: it is the only swap that removes the element carrying your attributes, so the response has to re-declare them. See [Swaps and Animations](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/swaps-and-animations).
 
-This is a direct port of HTMX's canonical inline validation pattern, and it is the clearest reason to understand [Inheritance](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/inheritance).
+This is a direct port of HTMX's canonical inline validation pattern, and it is the clearest reason to understand [Inheritance](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/inheritance).
 
 ## Automatic value inclusion
 
@@ -142,7 +142,7 @@ Prefer the `Rock:` fields inside a form anyway. They carry the label, `IsRequire
 
 Note
 
-Your endpoint must treat `Form` and `QueryString` as untrusted no matter what the app "should" have sent. See [Security](https://community.rockrms.com/developer/mobile-docs/essentials/lava/helix-lava-applications/security).
+Your endpoint must treat `Form` and `QueryString` as untrusted no matter what the app "should" have sent. See [Security](https://community.rockrms.com/developer/mobile-docs/helix-lava-applications/security).
 
 ## Hx.Include
 

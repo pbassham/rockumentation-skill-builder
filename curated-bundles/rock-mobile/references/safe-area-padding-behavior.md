@@ -60,7 +60,7 @@ The effect will still work, but all it does under the hood is add the behavior i
 
 ---
 
-## Form Fields {#controls-form-fields}
+## Form Fields {#form-fields}
 
 *Rock Mobile supports several custom form fields. This page contains information on using form fields and covers each of the various field types.*
 
