@@ -13,7 +13,7 @@ Rock includes an expertly-crafted default color palette, inspired by [Tailwind C
 
 *\*Class is only available in v. 19.0*
 
-#### [Background Color](#collapse1-id-1f944680-4a1c-448e-9044-e33027c8d1e0)
+#### [Background Color](#collapse1-id-39d245f0-b787-4798-8515-e61d1affcc10)
 
 ```
 bg-primary
@@ -403,7 +403,7 @@ bg-pink-800
 bg-pink-900
 ```
 
-#### [Text Color](#collapse2-id-1f944680-4a1c-448e-9044-e33027c8d1e0)
+#### [Text Color](#collapse2-id-39d245f0-b787-4798-8515-e61d1affcc10)
 
 ```
 text-primary
@@ -820,7 +820,7 @@ text-pink-800
 text-pink-900
 ```
 
-#### [Border Color](#collapse3-id-1f944680-4a1c-448e-9044-e33027c8d1e0)
+#### [Border Color](#collapse3-id-39d245f0-b787-4798-8515-e61d1affcc10)
 
 ```
 border-primary

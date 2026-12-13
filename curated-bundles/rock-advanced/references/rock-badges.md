@@ -38,31 +38,33 @@ If custom badges that are not rendering correctly in Rock V14 add the following 
 
 ##### Rockbadge Icon
 
-![](https://community.rockrms.com/Content/community/styling/rockbadge-icon.png)
+Starting in Rock v20.1, the Baptism and Group Requirements badges use Tabler icons (ti ti-droplet and ti ti-list-check). Rock updates them for you unless you have modified their Lava. Custom badges are not changed, so update any fa fa-\* icons in your own badge Lava to Tabler icons.
+
+![](https://community.rockrms.com/Content/community/styling/rockbadge-icon-20.png)
 
 ```
 <div class="rockbadge rockbadge-icon">
-    <i class="badge-icon fa fa-tint"></i>
+    <i class="badge-icon ti ti-droplet"></i>
 </div>
 
 <div class="rockbadge rockbadge-icon rockbadge-circle">
-    <i class="badge-icon fa fa-tint"></i>
+    <i class="badge-icon ti ti-droplet"></i>
 </div>
 
 <div class="rockbadge rockbadge-icon rockbadge-disabled">
-    <i class="badge-icon fa fa-tint"></i>
+    <i class="badge-icon ti ti-droplet"></i>
 </div>
 
 <div class="rockbadge rockbadge-icon rockbadge-disabled rockbadge-slash">
-    <i class="badge-icon fa fa-tint"></i>
+    <i class="badge-icon ti ti-droplet"></i>
 </div>
 
 <div class="rockbadge rockbadge-icon rockbadge-slash">
-    <i class="badge-icon fa fa-tint"></i>
+    <i class="badge-icon ti ti-droplet"></i>
 </div>
 
 <div class="rockbadge rockbadge-icon rockbadge-icon-nobg">
-    <i class="badge-icon fa fa-tint"></i>
+    <i class="badge-icon ti ti-droplet"></i>
 </div>
 ```
 
@@ -79,11 +81,11 @@ If custom badges that are not rendering correctly in Rock V14 add the following 
 
 ##### Rockbadge Overlay
 
-![](https://community.rockrms.com/Content/community/styling/rockbadge-overlay.png)
+![](https://community.rockrms.com/Content/community/styling/rockbadge-overlay-20.png)
 
 ```
 <div class="rockbadge rockbadge-overlay">
-    <i class="badge-icon fa fa-chalkboard"></i>
+    <i class="badge-icon ti ti-device-desktop"></i>
     <span class="metric-value">13</span>
 </div>
 ```
@@ -104,7 +106,7 @@ If custom badges that are not rendering correctly in Rock V14 add the following 
 
 Rockbadges support HTML tooltips using the following markup. Details are provided below.
 
-![](https://community.rockrms.com/Content/community/styling/rockbadge-tooltip.png)
+![](https://community.rockrms.com/Content/community/styling/rockbadge-tooltip-20.png)
 
 ```
 <div class="rockbadge" data-toggle="tooltip" data-html="true" data-title="No baptism date entered for Ted Decker.">
