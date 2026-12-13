@@ -103,3 +103,5 @@ New agents default to *RSR - Rock Administrator* security. This is intentional -
 ## Chat vs MCP
 
 An agent can be configured as either a Chat agent or an [MCP (Model Context Protocol)](#) agent. Chat agents keep the conversation inside Rock and can use [Context Anchors](https://community.rockrms.com/developer/ai-agents/agents/context-anchors) to pin the current person or group. On the other side, *Model Context Protocol* agents expose tools to external clients. They do not support context anchors. See the *[Model Context Protocol](#)* guide for the full setup.
+
+For step-by-step setup of an MCP agent with Claude, ChatGPT or another MCP-ready tool, see [Set Up an MCP Agent](https://community.rockrms.com/documentation/core-concepts/rock-fundamentals/ai/set-up-an-mcp-agent).
