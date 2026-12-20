@@ -259,3 +259,48 @@ What's available to the client is much less detailed than the server. For now, t
 ```
 {{ Context.Campus.Guid }}
 ```
+
+---
+
+## Login Sessions {#login-sessions}
+
+Mobile1.0
+
+When someone logs in to your app, Rock gives the app a login token. The app sends that token with every request to Rock, so blocks know who is using the app.
+
+## Session Length
+
+The token follows the same timeout as your website's login, set by `<forms timeout>` in `web.config` (30 days by default). Each time the app starts, Rock issues a fresh token, so someone stays logged in as long as they open the app within that window.
+
+## When the App Checks
+
+The app checks its login with Rock when it starts and when it reloads after you deploy a new version of the application. It doesn't check on a schedule while it's running.
+
+If Rock stops accepting a token while the app is open, the app keeps showing the person as logged in. Blocks that need a logged-in person show no personal data or fail to save. The next time the app starts or reloads, the person is logged out and can log back in.
+
+The app sends the token in a cookie named `.ROCK`. If your `web.config` uses a different cookie name, people always appear logged in without being recognized. See [Signed In, but CurrentPerson Is Empty](https://community.rockrms.com/developer/mobile-docs/essentials/troubleshooting#signed-in-but-currentperson-is-empty) in Troubleshooting.
+
+## What Ends a Session
+
+Rock stops accepting a token when:
+
+1. The token expires.
+2. The person's login is locked out or not yet confirmed.
+3. Your server's machine key changes.
+4. You set "Reject Authentication Cookies Issued Before" in Security Settings.
+
+## Logging Everyone Out
+
+Mobile1.0  Core17.0
+
+To make everyone log in again, set **Reject Authentication Cookies Issued Before** under Admin Tools \> Settings \> Security Settings to the current date and time. Every token issued before then is rejected, on the website as well as in the app.
+
+Then deploy your mobile application from its application settings in Rock. When someone returns to the app after it has been in the background for an hour or more, it picks up the new version, reloads and logs them out. Anyone using the app at that moment is logged out once they close and reopen it.
+
+Warning
+
+This also logs everyone out of your website.
+
+## Machine Key Changes
+
+A new machine key invalidates every token right away, because Rock can no longer read them. Deploy your mobile application right after you change the key, as described in Logging Everyone Out above, so people aren't left in a logged-in state the server doesn't recognize.

@@ -108,7 +108,11 @@ With everything configured, it's time to test. On iOS, deep links can be tested 
 
 Deep linking is implemented uniquely in the shell for each platform's requirements, so be sure to test both when you can. It may work for one and not the other, so if there are any issues, let the App Factory team know which platform is affected.
 
-Typing a deep link URL into your browser app will not open the Rock Mobile app. You can use a Notes app or something with text entry to add the URL, then tap on it. This emulates the more common use case of someone tapping a deep link from their email or an SMS communication.
+Warning
+
+Typing a deep link URL into your browser app will not open the Rock Mobile app.
+
+Instead, use a Notes app or something with text entry to add the URL, then tap on it. This emulates the more common use case of someone tapping a deep link from their email or an SMS communication.
 
 Test from a tapped link, never from the address bar. Both platforms ignore universal links and app links for URLs that are typed or pasted into a browser. Chrome blocks the app launch when the intent is "redirected from a typed in URL" or fires without a user gesture, and iOS behaves the same way. Tapping the link from Notes, Messages, or an email is the only reliable test. A link that fails in the address bar is not evidence of a broken configuration.
 
@@ -149,3 +153,5 @@ This is a Rock configuration issue rather than a platform one. The app matches t
 If a deep link opens the app but leaves someone on the page your Homepage Routing Logic chose, look at what that page does when it loads. The linked page opens on top of the routed page, so anything the routed page does after it appears can cover it. A routed page that redirects, replaces itself with the homepage, or opens a cover sheet on load will hide the linked page.
 
 To confirm routing logic is the cause, clear it temporarily, fully close the app, and tap the link again. If the link now works, move the redirect or other on-load behavior off the routed page, or have the routing logic return no page when it isn't needed. Always test with the app fully closed, since routing logic only runs when the app launches.
+
+**Android before 20** - When the app is closed and Homepage Routing Logic returns a page, a tapped deep link may not open. The app lands on the routed page, and the linked page opens the next time the person returns to the app. To avoid this, have your routing logic return no page when it isn't needed.

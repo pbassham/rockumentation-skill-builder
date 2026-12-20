@@ -234,26 +234,39 @@ This control currently has no properties that can be customized.
 
 Mobile2.0
 
-Inherits from [Xamarin.Forms.View](https://docs.microsoft.com/en-us/dotnet/api/xamarin.forms.view)
+*Inherits from [View](https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.view)*
 
-Functionally, this control behaves just like a [Slider](https://docs.microsoft.com/en-us/dotnet/api/xamarin.forms.slider). However, the Slider has a few quirks that make it unsuitable for use with tracking progress of a media player. Visually this renders a track bar as well as a thumb that shows the current position of playback. It can also be used by the person to scrub through the media by moving the thumb along the track.
+Shows how far a Media Player has played, as a track with a thumb at the current position. It looks like a [Slider](https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.slider), but its thumb can be made smaller, which suits custom audio and video controls built around a Media Player.
+
+Note
+
+Dragging the thumb doesn't change where the media is playing. The bar only shows progress today.
+
+Note
+
+On Android, Media Progress Bar needs Mobile20.1 or later. Earlier versions show a blank page on Android when a page contains one.
 
 ### Properties
 
 | Property | Type | Description |
 | --- | --- | --- |
-| Position | double | The current position of the playback in fractional seconds. |
-| Duration | double | The total length of the media being played in fractional seconds. |
-| ThumbSize | double | The diameter of the drawn thumb on the play track. Defaults to 12. |
-| TrackBackgroundColor | [Color](https://docs.microsoft.com/en-us/dotnet/api/xamarin.forms.color) | The color of the track background for the region that has not been played. Defaults to 50% gray at 65% opacity. |
-| TrackProgressColor | [Color](https://docs.microsoft.com/en-us/dotnet/api/xamarin.forms.color) | The color of the track background for the played region. Defaults to the application's primary color. |
-| ThumbColor | [Color](https://docs.microsoft.com/en-us/dotnet/api/xamarin.forms.color) | The color of the thumb knob. Defaults to White. |
+| Position | double | The current playback position, in seconds. |
+| Duration | double | The total length of the media, in seconds. |
+| ThumbSize | double | The diameter of the thumb. Defaults to 12. |
+| TrackBackgroundColor | [Color](https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.color) | The color of the part of the track that hasn't played yet. Defaults to 50% gray at 65% opacity. |
+| TrackProgressColor | [Color](https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.color) | The color of the part of the track that has played. Defaults to the app's primary color. |
+| ThumbColor | [Color](https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.color) | The color of the thumb. Defaults to white. |
 
 ### Example
 
+A Media Player gives its position and length as time values rather than plain seconds, so bind to their `TotalSeconds`.
+
 ```
-<Rock:MediaProgressBar Duration="{Binding Duration}"
-                       Position="{Binding Position}" />
+<Rock:MediaPlayer Source="{{ 'Global' | Attribute:'PublicApplicationRoot' }}/sermon.mp3"
+    x:Name="player" />
+
+<Rock:MediaProgressBar Position="{Binding Position.TotalSeconds, Source={x:Reference player}, Mode=OneWay}"
+    Duration="{Binding Duration.TotalSeconds, Source={x:Reference player}}" />
 ```
 
 ---
